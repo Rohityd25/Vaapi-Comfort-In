@@ -32,17 +32,30 @@
   <meta property="twitter:description" content="Experience luxury redefined at Vaapi Comfort Inn. Book premium rooms with stunning views, world-class amenities, and unforgettable hospitality." />
   <meta property="twitter:image" content="https://vaapi-comfort-in.vercel.app/hotel_hero_banner.webp" />
 
-  <!-- Structured Data / JSON-LD -->
+  <!-- Structured Data / JSON-LD for Google Business Profile & Social Connections -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Hotel",
+    "@id": "https://vaapi-comfort-in.vercel.app/#hotel",
     "name": "Vaapi Comfort Inn",
-    "description": "Luxury hotel nestled in the hills of Nainital, Uttarakhand, offering premium rooms and suites.",
-    "image": "https://vaapi-comfort-in.vercel.app/hotel_hero_banner.webp",
+    "legalName": "Vaapi Comfort Inn",
+    "description": "Luxury hotel nestled in the hills of Nainital, Uttarakhand, offering premium rooms and suites with stunning mountain views.",
     "url": "https://vaapi-comfort-in.vercel.app/",
+    "logo": "https://vaapi-comfort-in.vercel.app/vaapi-logo.png",
+    "image": [
+      "https://vaapi-comfort-in.vercel.app/hotel_hero_banner.webp",
+      "https://vaapi-comfort-in.vercel.app/hotel-day.webp",
+      "https://vaapi-comfort-in.vercel.app/hotel-night.webp"
+    ],
     "telephone": "+919758008492",
     "email": "vaapi2019@gmail.com",
+    "priceRange": "₹2200 - ₹18000",
+    "currenciesAccepted": "INR",
+    "paymentAccepted": "Cash, Credit Card, UPI, Net Banking",
+    "checkinTime": "13:00",
+    "checkoutTime": "11:00",
+    "hasMap": "https://www.google.com/maps/place/29%C2%B019'32.4%22N+79%C2%B034'51.1%22E/@29.3256687,79.5808494,17z",
     "address": {
       "@type": "PostalAddress",
       "streetAddress": "Siloti Pant, Naukuchiatal, Bhimtal",
@@ -51,11 +64,34 @@
       "postalCode": "263136",
       "addressCountry": "IN"
     },
-    "priceRange": "₹2200 - ₹18000",
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 29.3256687,
+      "longitude": 79.5808494
+    },
     "starRating": {
       "@type": "Rating",
       "ratingValue": "5"
-    }
+    },
+    "sameAs": [
+      "https://www.facebook.com/profile.php?id=100088685427722",
+      "https://www.instagram.com/vaapi_comfort_inn/",
+      "https://wa.me/919758008492"
+    ],
+    "contactPoint": [
+      {
+        "@type": "ContactPoint",
+        "telephone": "+919999689527",
+        "contactType": "reservations",
+        "availableLanguage": ["English", "Hindi"]
+      },
+      {
+        "@type": "ContactPoint",
+        "telephone": "+919758008492",
+        "contactType": "customer service",
+        "availableLanguage": ["English", "Hindi"]
+      }
+    ]
   }
   </script>
 
