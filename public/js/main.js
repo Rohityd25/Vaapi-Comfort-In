@@ -1,377 +1,317 @@
 /**
  * =============================================
- *  MAIN.JS - Homepage Logic
+ *  MAIN.JS - shared behaviour for both pages
  * =============================================
- * Handles: hero animations, stats counter,
- * featured rooms, testimonials slider, contact.
+ * Navigation, booking enquiry, gallery, room filter, motion.
+ * showToast() and the navbar scroll state come from api.js.
  */
 
-document.addEventListener('DOMContentLoaded', () => {
-  initScrollReveal();
-  setTodayDates();
-  loadFeaturedRooms();
-  initStatsCounter();
-  initTestimonialsAutoSlide();
-  initParticles();
-  initHeroSlideshow();
-  
-  // Read room param from URL if present
-  const params = new URLSearchParams(window.location.search);
-  const rType = params.get('room');
-  if (rType) {
-    const sel = document.getElementById('contactRoomType');
-    if (sel) sel.value = rType;
-  }
+const $  = (s, root = document) => root.querySelector(s);
+const $$ = (s, root = document) => [...root.querySelectorAll(s)];
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Ensure hash navigation reaches its target even after layout shifts
-  if (window.location.hash === '#contact') {
-    setTimeout(() => {
-      document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
-    }, 100);
-    setTimeout(() => {
-      document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
-    }, 600);
-    setTimeout(() => {
-      document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
-      // Clear hash so refreshing the page starts at the top
-      if (window.location.hash === '#contact') {
-        window.history.replaceState(
-          null,
-          document.title,
-          window.location.pathname + window.location.search
-        );
-      }
-    }, 1200);
-  }
+document.documentElement.classList.add('js');
+
+document.addEventListener('DOMContentLoaded', () => {
+  initMenu();
+  initDates();
+  initBookingBar();
+  initAmenities();
+  initGallery();
+  initRoomFilter();
+  initEnquiryFromURL();
+  initMotion();
+  initHashTarget();
 });
 
-// ── Booking Redirect Helper ───────────────────────────────────────────────────
-window.handleBookingRedirect = function(roomType = '') {
-  if (roomType) {
-    const sel = document.getElementById('contactRoomType');
-    if (sel) sel.value = roomType;
-  }
-  
-  if (window.location.pathname === '/' || window.location.pathname === '/index.html' || window.location.pathname === '') {
-    const contactSec = document.getElementById('contact');
-    if (contactSec) {
-      contactSec.scrollIntoView({ behavior: 'smooth' });
-      
-      // Re-scroll gracefully to outrun lazy-load layout jumps
-      setTimeout(() => contactSec.scrollIntoView({ behavior: 'smooth' }), 100);
-      setTimeout(() => contactSec.scrollIntoView({ behavior: 'smooth' }), 500);
-    }
-  } else {
-    window.location.href = `/?room=${encodeURIComponent(roomType)}#contact`;
-  }
-};
-
-// ── Set today and tomorrow as default dates ───────────────────────────────────
-function setTodayDates() {
-  const today    = new Date();
-  const tomorrow = new Date(today);
-  tomorrow.setDate(tomorrow.getDate() + 1);
-
-  if (typeof flatpickr !== 'undefined') {
-    flatpickr("#contactCheckIn", { defaultDate: today, minDate: "today", altInput: true, altFormat: "F j, Y", dateFormat: "Y-m-d" });
-    flatpickr("#contactCheckOut", { defaultDate: tomorrow, minDate: "today", altInput: true, altFormat: "F j, Y", dateFormat: "Y-m-d" });
-    // Also upgrade the hero forms if they exist in templates
-    flatpickr("#heroCheckIn", { defaultDate: today, minDate: "today", altInput: true, altFormat: "F j, Y", dateFormat: "Y-m-d" });
-    flatpickr("#heroCheckOut", { defaultDate: tomorrow, minDate: "today", altInput: true, altFormat: "F j, Y", dateFormat: "Y-m-d" });
-  } else {
-    const fmt = (d) => d.toISOString().split('T')[0];
-    const ci = document.getElementById('heroCheckIn');
-    const co = document.getElementById('heroCheckOut');
-    if (ci) { ci.value = fmt(today);    ci.min = fmt(today); }
-    if (co) { co.value = fmt(tomorrow); co.min = fmt(tomorrow); }
-    const contactCi = document.getElementById('contactCheckIn');
-    const contactCo = document.getElementById('contactCheckOut');
-    if (contactCi) { contactCi.value = fmt(today);    contactCi.min = fmt(today); }
-    if (contactCo) { contactCo.value = fmt(tomorrow); contactCo.min = fmt(tomorrow); }
-  }
+// Land on /#contact (etc.) after layout and ScrollTrigger have settled
+function initHashTarget() {
+  const id = window.location.hash.slice(1);
+  const target = id && document.getElementById(id);
+  if (!target) return;
+  const jump = () => setTimeout(() => {
+    target.scrollIntoView({ behavior: 'instant' });
+    // as before: drop #contact so a refresh starts at the top
+    if (id === 'contact') history.replaceState(null, '', location.pathname + location.search);
+  }, 150);
+  if (document.readyState === 'complete') jump();
+  else window.addEventListener('load', jump, { once: true });
 }
 
-// ── Search rooms (redirect to rooms.html with params) ────────────────────────
-function searchRooms() {
-  const checkIn  = document.getElementById('heroCheckIn')?.value;
-  const checkOut = document.getElementById('heroCheckOut')?.value;
-  const guests   = document.getElementById('heroGuests')?.value;
+// ── Mobile menu ───────────────────────────────────────────────────────────────
+function setMenu(open) {
+  const links = $('#navLinks');
+  const button = $('#hamburger');
+  if (!links || !button) return;
+  links.classList.toggle('open', open);
+  button.setAttribute('aria-expanded', String(open));
+  document.body.style.overflow = open ? 'hidden' : '';
+}
 
-  if (!checkIn || !checkOut) {
-    showToast('Please select check-in and check-out dates.', 'warning');
+function initMenu() {
+  const button = $('#hamburger');
+  if (!button) return;
+  button.addEventListener('click', () => setMenu(button.getAttribute('aria-expanded') !== 'true'));
+  $$('#navLinks a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+  window.matchMedia('(min-width: 901px)').addEventListener('change', () => setMenu(false));
+  window.dispatchEvent(new Event('scroll')); // sync header if the page loads mid-scroll
+}
+
+// ── Dates (local time, check-out always after check-in) ───────────────────────
+function isoLocal(date) {
+  const pad = n => String(n).padStart(2, '0');
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+}
+
+function nextDay(iso) {
+  const d = new Date(`${iso}T00:00:00`);
+  d.setDate(d.getDate() + 1);
+  return isoLocal(d);
+}
+
+const datePairs = [['#heroCheckIn', '#heroCheckOut'], ['#contactCheckIn', '#contactCheckOut']];
+
+function setDefaultDates() {
+  const today = isoLocal(new Date());
+  datePairs.forEach(([a, b]) => {
+    const checkIn = $(a), checkOut = $(b);
+    if (!checkIn || !checkOut) return;
+    checkIn.min = today;
+    checkIn.value = today;
+    checkOut.min = nextDay(today);
+    checkOut.value = nextDay(today);
+  });
+}
+
+function initDates() {
+  setDefaultDates();
+  datePairs.forEach(([a, b]) => {
+    const checkIn = $(a), checkOut = $(b);
+    if (!checkIn || !checkOut) return;
+    checkIn.addEventListener('change', () => {
+      if (!checkIn.value) return;
+      checkOut.min = nextDay(checkIn.value);
+      if (checkOut.value <= checkIn.value) checkOut.value = checkOut.min;
+    });
+  });
+}
+
+// ── Booking ───────────────────────────────────────────────────────────────────
+window.handleBookingRedirect = function (roomType = '') {
+  const section = $('#contact');
+  if (!section) {
+    window.location.href = `/?room=${encodeURIComponent(roomType)}#contact`;
     return;
   }
+  if (roomType) $('#contactRoomType').value = roomType;
+  section.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
+};
 
-  const params = new URLSearchParams({ checkIn, checkOut, capacity: guests });
-  window.location.href = `/rooms.html?${params}`;
+// The hero bar only pre-fills the enquiry form; submission is unchanged.
+function initBookingBar() {
+  const bar = $('#bookingBar');
+  if (!bar) return;
+  bar.addEventListener('submit', e => {
+    e.preventDefault();
+    $('#contactCheckIn').value  = $('#heroCheckIn').value;
+    $('#contactCheckOut').min   = $('#heroCheckOut').min;
+    $('#contactCheckOut').value = $('#heroCheckOut').value;
+    $('#contactGuests').value   = $('#heroGuests').value;
+    window.handleBookingRedirect($('#heroRoom').value);
+    $('#contactName').focus({ preventScroll: true });
+  });
 }
 
-// ── Load Featured Rooms (first 3 from API) ─────────────────────────────────
-async function loadFeaturedRooms() {
-  const grid = document.getElementById('featuredRoomsGrid');
-  if (!grid) return;
-
-  try {
-    const data = await RoomsAPI.getAll({ limit: 3, sort: '-ratings' });
-    grid.innerHTML = '';
-
-    if (!data.rooms?.length) {
-      grid.innerHTML = '<p style="color:var(--text-muted);text-align:center;grid-column:1/-1;">No rooms available yet.</p>';
-      return;
-    }
-
-    data.rooms.forEach(room => {
-      grid.appendChild(createRoomCard(room));
-    });
-  } catch (err) {
-    // Show placeholder cards if backend not connected
-    grid.innerHTML = getFallbackRooms();
-  }
+function initEnquiryFromURL() {
+  const room = new URLSearchParams(window.location.search).get('room');
+  const select = $('#contactRoomType');
+  if (select && room && [...select.options].some(o => o.value === room)) select.value = room;
 }
 
-// ── Build a Room Card element ─────────────────────────────────────────────────
-function createRoomCard(room) {
-  const card = document.createElement('div');
-  card.className = 'room-card';
-  card.onclick = () => window.handleBookingRedirect(room.roomType);
-
-  const img    = room.images?.[0]?.url || 'https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=600';
-  const stars  = '⭐'.repeat(Math.round(room.ratings || 0));
-  const amenTags = buildAmenityTags(room.amenities);
-
-  card.innerHTML = `
-    <div class="room-card-img">
-      <img src="${img}" alt="${room.name}" loading="lazy" />
-      <span class="room-type-badge">${room.roomType}</span>
-    </div>
-    <div class="room-card-body">
-      <h3 class="room-card-title">${room.name}</h3>
-      <div class="room-card-rating">
-        <span class="room-rating-stars">${stars || '☆☆☆☆☆'}</span>
-        <span class="room-rating-num">${room.ratings?.toFixed(1) || '0.0'} (${room.numOfReviews || 0} reviews)</span>
-      </div>
-      <div class="room-card-amenities">${amenTags}</div>
-      <div class="room-card-footer">
-        <div class="room-price">₹${Number(room.pricePerNight).toLocaleString('en-IN')} <span>/ night</span></div>
-        <button class="btn btn-gold" onclick="event.stopPropagation();window.handleBookingRedirect('${room.roomType}')">Book Now</button>
-      </div>
-    </div>
-  `;
-  return card;
-}
-
-function buildAmenityTags(amenities = {}) {
-  const map = { wifi: '📶 WiFi', ac: '❄️ AC', tv: '📺 TV', breakfast: '🍳 Breakfast', balcony: '🌅 Balcony', jacuzzi: '🛁 Jacuzzi', gym: '🏋️ Gym', parking: '🚗 Parking' };
-  return Object.entries(amenities)
-    .filter(([, v]) => v)
-    .slice(0, 4)
-    .map(([k]) => `<span class="amenity-tag">${map[k] || k}</span>`)
-    .join('');
-}
-
-function getFallbackRooms() {
-  const rooms = [
-    { name: 'Deluxe Pool Side', type: 'Deluxe', price: '4,500', img: 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=600', stars: 5 },
-    { name: 'Executive Suite',  type: 'Suite',   price: '8,500', img: 'https://images.unsplash.com/photo-1631049552057-403cdb8f0658?w=600', stars: 5 },
-    { name: 'Family Comfort',   type: 'Family',  price: '5,500', img: 'https://images.unsplash.com/photo-1566195992011-5f6b21e539aa?w=600', stars: 4 },
-  ];
-  return rooms.map(r => `
-    <div class="room-card" onclick="window.location.href='/rooms.html'">
-      <div class="room-card-img">
-        <img src="${r.img}" alt="${r.name}" loading="lazy"/>
-        <span class="room-type-badge">${r.type}</span>
-      </div>
-      <div class="room-card-body">
-        <h3 class="room-card-title">${r.name}</h3>
-        <div class="room-card-rating">
-          <span class="room-rating-stars">${'⭐'.repeat(r.stars)}</span>
-          <span class="room-rating-num">${r.stars}.0</span>
-        </div>
-        <div class="room-card-amenities">
-          <span class="amenity-tag">📶 WiFi</span><span class="amenity-tag">❄️ AC</span><span class="amenity-tag">🍳 Breakfast</span>
-        </div>
-        <div class="room-card-footer">
-          <div class="room-price">₹${r.price} <span>/ night</span></div>
-          <button class="btn btn-gold">Book Now</button>
-        </div>
-      </div>
-    </div>
-  `).join('');
-}
-
-// ── Animated Stats Counter ────────────────────────────────────────────────────
-function initStatsCounter() {
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (!entry.isIntersecting) return;
-      const el     = entry.target;
-      const target = parseInt(el.dataset.target);
-      let current  = 0;
-      const step   = Math.ceil(target / 60);
-      const timer  = setInterval(() => {
-        current += step;
-        if (current >= target) { current = target; clearInterval(timer); }
-        el.textContent = current;
-      }, 25);
-      observer.unobserve(el);
-    });
-  }, { threshold: 0.5 });
-
-  document.querySelectorAll('.stat-number[data-target]').forEach(el => observer.observe(el));
-}
-
-// ── Testimonials Auto Slider ──────────────────────────────────────────────────
-let currentSlide = 0;
-function goToSlide(index) {
-  const cards = document.querySelectorAll('.testimonial-card');
-  const dots  = document.querySelectorAll('.dot');
-  if (!cards.length) return;
-
-  cards.forEach(c => c.classList.remove('active'));
-  dots.forEach(d  => d.classList.remove('active'));
-  currentSlide = (index + cards.length) % cards.length;
-  cards[currentSlide].classList.add('active');
-  if (dots[currentSlide]) dots[currentSlide].classList.add('active');
-}
-
-function initTestimonialsAutoSlide() {
-  setInterval(() => goToSlide(currentSlide + 1), 5000);
-}
-
-// ── Particles background (hero) ───────────────────────────────────────────────
-function initParticles() {
-  const container = document.getElementById('heroParticles');
-  if (!container) return;
-  for (let i = 0; i < 30; i++) {
-    const p = document.createElement('div');
-    p.style.cssText = `
-      position:absolute; width:${Math.random()*3+1}px; height:${Math.random()*3+1}px;
-      background:rgba(201,169,110,${Math.random()*0.4+0.1}); border-radius:50%;
-      left:${Math.random()*100}%; top:${Math.random()*100}%;
-      animation: float${i % 3} ${Math.random()*10+8}s infinite ease-in-out;
-    `;
-    container.appendChild(p);
-  }
-
-  const style = document.createElement('style');
-  style.textContent = `
-    @keyframes float0 { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-20px)} }
-    @keyframes float1 { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-30px)} }
-    @keyframes float2 { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-15px)} }
-  `;
-  document.head.appendChild(style);
-}
-
-// ── Contact Form → Webhook ────────────────────────────────────────────────────
-async function submitContactForm(e) {
+window.submitContactForm = async function (e) {
   e.preventDefault();
-  const btn = e.target.querySelector('button[type="submit"]');
+  const form = e.target;
+  const btn = form.querySelector('button[type="submit"]');
   const orig = btn.textContent;
   btn.disabled = true;
-  btn.textContent = 'Sending... ⏳';
+  btn.textContent = 'Sending…';
 
   const payload = {
-    subject: "New Booking Request",
-    name:     document.getElementById('contactName')?.value,
-    phone:    document.getElementById('contactPhone')?.value,
-    email:    document.getElementById('contactEmail')?.value,
-    checkIn:  document.getElementById('contactCheckIn')?.value,
-    checkOut: document.getElementById('contactCheckOut')?.value,
-    guests:   document.getElementById('contactGuests')?.value,
-    roomName: document.getElementById('contactRoomType')?.value,
-    message:  document.getElementById('contactMessage')?.value,
+    subject:  'New Booking Request',
+    name:     $('#contactName').value,
+    phone:    $('#contactPhone').value,
+    email:    $('#contactEmail').value,
+    checkIn:  $('#contactCheckIn').value,
+    checkOut: $('#contactCheckOut').value,
+    guests:   $('#contactGuests').value,
+    roomName: $('#contactRoomType').value,
+    message:  $('#contactMessage').value,
   };
 
   try {
     const res = await fetch('/api/inquiry', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify(payload)
+      body: JSON.stringify(payload),
     });
     const data = await res.json();
     if (data.success) {
-      showToast('✅ Booking Request Sent! We will contact you soon.', 'success');
-      e.target.reset();
-      if (typeof setTodayDates === 'function') setTodayDates();
+      showToast('Booking request sent. We will contact you soon.', 'success');
+      form.reset();
+      setDefaultDates();
     } else {
-      showToast('⚠️ Could not send inquiry. Please try again.', 'warning');
+      showToast('Could not send your request. Please try again or call us.', 'warning');
     }
   } catch (err) {
-    showToast('Network error. Please try again.', 'error');
+    showToast('Network error. Please try again or call us.', 'error');
   } finally {
     btn.disabled = false;
     btn.textContent = orig;
   }
-}
-
-// ── Hero Background Slideshow ─────────────────────────────────────────────────
-function initHeroSlideshow() {
-  const slides   = document.querySelectorAll('.hero-slide');
-  const dotsWrap = document.getElementById('heroSlideDots');
-  if (!slides.length || !dotsWrap) return;
-
-  let current    = 0;
-  let timer      = null;
-  const INTERVAL = 5000;
-
-  // Set initial state via style (bypasses CSS cascade)
-  slides.forEach((s, i) => { s.style.opacity = i === 0 ? '1' : '0'; });
-
-  // Build indicator dots
-  slides.forEach((_, i) => {
-    const dot = document.createElement('button');
-    dot.className = `hero-dot${i === 0 ? ' active' : ''}`;
-    dot.setAttribute('aria-label', `Go to slide ${i + 1}`);
-    dot.addEventListener('click', () => goSlide(i));
-    dotsWrap.appendChild(dot);
-  });
-
-  function goSlide(index) {
-    // Fade out current
-    slides[current].style.opacity       = '0';
-    dotsWrap.children[current]?.classList.remove('active');
-
-    // Fade in next
-    current = (index + slides.length) % slides.length;
-    slides[current].style.opacity       = '1';
-    dotsWrap.children[current]?.classList.add('active');
-  }
-
-  function nextSlide() { goSlide(current + 1); }
-
-  function startTimer() { stopTimer(); timer = setInterval(nextSlide, INTERVAL); }
-  function stopTimer()  { if (timer) { clearInterval(timer); timer = null; } }
-
-  const hero = document.getElementById('hero');
-  if (hero) {
-    hero.addEventListener('mouseenter', stopTimer);
-    hero.addEventListener('mouseleave', startTimer);
-  }
-
-  startTimer();
-}
-
-// ── Mobile Menu Toggle ────────────────────────────────────────────────────────
-window.toggleMobileMenu = function() {
-  const links = document.getElementById('navLinks');
-  const ham = document.getElementById('hamburger');
-  if(links) links.classList.toggle('open');
-  if(ham) ham.classList.toggle('open');
 };
 
-// ── Premium Scroll Reveal Animations ──────────────────────────────────────────
-function initScrollReveal() {
-  const revealElements = document.querySelectorAll('.amenity-card, .room-cat-card, .gallery-item, .testimonial-card, .contact-info, .contact-form-wrap, .instagram-item, .section-header.reveal-up');
-  revealElements.forEach(el => el.classList.add('reveal-up'));
+// ── Amenities: photograph follows the entry being read ────────────────────────
+function initAmenities() {
+  const items = $$('.amenity');
+  const stage = $$('.amenity-stage img');
+  if (!items.length) return;
 
-  const observer = new IntersectionObserver((entries, obs) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('active');
-        obs.unobserve(entry.target);
-      }
+  const activate = index => {
+    items.forEach((el, i) => el.classList.toggle('on', i === index));
+    stage.forEach((el, i) => el.classList.toggle('on', i === index));
+  };
+  activate(0);
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => { if (entry.isIntersecting) activate(items.indexOf(entry.target)); });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  items.forEach(el => observer.observe(el));
+}
+
+// ── Gallery filter and lightbox ───────────────────────────────────────────────
+function initGallery() {
+  const gallery = $('#galleryGrid');
+  const tabs = $$('#galleryTabs button');
+  const more = $('#galleryMore');
+  let category = 'all';
+  let expanded = false;
+
+  const matches = shot => category === 'all' || shot.dataset.cat === category;
+
+  function render() {
+    $$('.shot', gallery).forEach(shot => {
+      const folded = category === 'all' && !expanded && shot.hasAttribute('data-more');
+      shot.hidden = !matches(shot) || folded;
     });
-  }, { threshold: 0.15, rootMargin: "0px 0px -50px 0px" });
+    if (more) {
+      more.hidden = category !== 'all';
+      more.textContent = expanded ? 'Show fewer' : `View all ${$$('.shot', gallery).length} photographs`;
+    }
+    window.ScrollTrigger?.refresh();
+  }
 
-  revealElements.forEach(el => observer.observe(el));
+  if (gallery) {
+    tabs.forEach(tab => tab.addEventListener('click', () => {
+      category = tab.dataset.filter;
+      tabs.forEach(t => t.setAttribute('aria-pressed', String(t === tab)));
+      render();
+    }));
+    more?.addEventListener('click', () => { expanded = !expanded; render(); });
+    render();
+  }
+
+  const box = $('#lightbox');
+  if (!box) return;
+  const img = $('img', box);
+  const caption = $('p', box);
+  let set = [];
+  let index = 0;
+
+  function show(i) {
+    index = (i + set.length) % set.length;
+    const source = $('img', set[index]);
+    img.src = source.getAttribute('src');
+    img.alt = source.alt;
+    caption.textContent = `${set[index].dataset.caption} · ${index + 1} of ${set.length}`;
+  }
+
+  $$('.shot').forEach(shot => shot.addEventListener('click', () => {
+    // browse within the current gallery filter, or within one room's photographs
+    set = shot.closest('#galleryGrid')
+      ? $$('.shot', gallery).filter(matches)
+      : $$('.shot', shot.closest('.room-photos'));
+    show(set.indexOf(shot));
+    box.showModal();
+    document.body.style.overflow = 'hidden';
+  }));
+
+  $('.lb-close', box).addEventListener('click', () => box.close());
+  $('.lb-prev', box).addEventListener('click', () => show(index - 1));
+  $('.lb-next', box).addEventListener('click', () => show(index + 1));
+  box.addEventListener('close', () => { document.body.style.overflow = ''; });
+  box.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft') show(index - 1);
+    if (e.key === 'ArrowRight') show(index + 1);
+  });
+
+  let startX = null;
+  box.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }, { passive: true });
+  box.addEventListener('touchend', e => {
+    if (startX === null) return;
+    const delta = e.changedTouches[0].clientX - startX;
+    if (Math.abs(delta) > 50) show(index + (delta < 0 ? 1 : -1));
+    startX = null;
+  }, { passive: true });
+}
+
+// ── Rooms page filter (?type=Deluxe | Premium | Family) ───────────────────────
+function initRoomFilter() {
+  const tabs = $$('#roomTabs button');
+  if (!tabs.length) return;
+  const rooms = $$('.room');
+
+  const filter = type => {
+    if (!tabs.some(t => t.dataset.filter === type)) type = 'all';
+    tabs.forEach(t => t.setAttribute('aria-pressed', String(t.dataset.filter === type)));
+    rooms.forEach(room => { room.hidden = type !== 'all' && room.dataset.type !== type; });
+    rooms.forEach(room => room.classList.remove('first-visible'));
+    rooms.find(room => !room.hidden)?.classList.add('first-visible');
+    window.ScrollTrigger?.refresh();
+  };
+
+  tabs.forEach(t => t.addEventListener('click', () => filter(t.dataset.filter)));
+  filter(new URLSearchParams(window.location.search).get('type') || 'all');
+}
+
+// ── Motion (progressive: the page is complete without GSAP) ───────────────────
+function initMotion() {
+  if (reducedMotion || !window.gsap || !window.ScrollTrigger) return;
+  gsap.registerPlugin(ScrollTrigger);
+
+  // Hero: one slow settle on load, then a gentle parallax
+  if ($('.hero')) {
+    gsap.from('.hero-media img', { scale: 1.12, duration: 2.4, ease: 'power2.out' });
+    gsap.from('.hero-copy > *, .booking-bar', { y: 36, opacity: 0, duration: 1.1, stagger: .12, delay: .2, ease: 'power3.out', clearProps: 'all' });
+    gsap.to('.hero-media', { yPercent: 14, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+  }
+
+  // Text rises into place
+  $$('[data-reveal]').forEach(el => {
+    gsap.from(el, { y: 32, opacity: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 88%', once: true } });
+  });
+
+  // Photographs unveil from the bottom edge
+  $$('[data-unveil]').forEach(el => {
+    gsap.fromTo(el,
+      { clipPath: 'inset(18% 0% 0% 0%)', opacity: .2 },
+      { clipPath: 'inset(0% 0% 0% 0%)', opacity: 1, duration: 1.2, ease: 'power3.out', clearProps: 'clipPath,opacity', scrollTrigger: { trigger: el, start: 'top 85%', once: true } });
+  });
+
+  // Wide aerial drifts as it passes
+  if ($('.panorama')) {
+    gsap.fromTo('.panorama img', { yPercent: -6 }, { yPercent: 6, ease: 'none', scrollTrigger: { trigger: '.panorama', scrub: true } });
+  }
+
+  window.addEventListener('load', () => ScrollTrigger.refresh());
 }

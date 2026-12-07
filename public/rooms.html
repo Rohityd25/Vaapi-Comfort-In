@@ -1,42 +1,30 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- Preload Critical Images -->
-  <link rel="preload" as="image" href="hotel_hero_banner.webp" />
   <meta charset="UTF-8" />
-  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <meta http-equiv="Pragma" content="no-cache" />
-  <meta http-equiv="Expires" content="0" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Our Rooms — Vaapi Comfort Inn</title>
-  <!-- FontAwesome -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <meta name="description" content="Deluxe Room, Premium Room With Balcony and four-bedded Family Room at Vaapi Comfort Inn, Naukuchiatal, Nainital. Room-only and with-breakfast rates." />
+  <meta name="theme-color" content="#0d0d1a" />
+  <link rel="canonical" href="https://vaapicomfortinn.com/rooms.html" />
 
-  <meta name="description" content="Explore our premium room categories at Vaapi Comfort Inn — Suites, Executive Suites, and Deluxe Rooms. Book your perfect stay in Nainital, Uttarakhand." />
-
-  <!-- Canonical URL -->
-  <link rel="canonical" href="https://vaapi-comfort-in.vercel.app/rooms.html" />
-
-  <!-- Open Graph -->
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://vaapi-comfort-in.vercel.app/rooms.html" />
+  <meta property="og:url" content="https://vaapicomfortinn.com/rooms.html" />
   <meta property="og:title" content="Our Rooms — Vaapi Comfort Inn" />
-  <meta property="og:description" content="Explore Suites, Executive Suites, and Deluxe Rooms at Vaapi Comfort Inn, Nainital." />
+  <meta property="og:description" content="Rooms and rates at Vaapi Comfort Inn, Nainital." />
+  <meta property="og:image" content="https://vaapicomfortinn.com/images/rooms/Suites.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Our Rooms — Vaapi Comfort Inn" />
+  <meta name="twitter:description" content="Rooms and rates at Vaapi Comfort Inn, Nainital." />
 
-  <!-- Twitter -->
-  <meta property="twitter:card" content="summary_large_image" />
-  <meta property="twitter:title" content="Our Rooms — Vaapi Comfort Inn" />
-  <meta property="twitter:description" content="Explore Suites, Executive Suites, and Deluxe Rooms at Vaapi Comfort Inn." />
-
-  <!-- Structured Data / JSON-LD -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Hotel",
-    "@id": "https://vaapi-comfort-in.vercel.app/#hotel",
+    "@id": "https://vaapicomfortinn.com/#hotel",
     "name": "Vaapi Comfort Inn",
-    "url": "https://vaapi-comfort-in.vercel.app/",
-    "logo": "https://vaapi-comfort-in.vercel.app/vaapi-logo.png",
+    "url": "https://vaapicomfortinn.com/",
+    "logo": "https://vaapicomfortinn.com/images/brand/vaapi-logo.png",
     "telephone": "+919758008492",
     "sameAs": [
       "https://www.facebook.com/profile.php?id=100088685427722",
@@ -46,616 +34,200 @@
   }
   </script>
 
+  <link rel="preload" as="image" href="images/property/View_5.webp" fetchpriority="high" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=2.0" />
-  <link rel="icon"
-    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23c9a96e'/><rect x='4' y='14' width='24' height='14' rx='2' fill='%230d0d1a'/><rect x='7' y='10' width='18' height='6' rx='1' fill='%231a1028'/><rect x='12' y='3' width='8' height='9' rx='1' fill='%230d0d1a'/><rect x='13' y='18' width='3' height='5' rx='1' fill='%23c9a96e'/><rect x='16' y='18' width='3' height='5' rx='1' fill='%23c9a96e'/><rect x='8' y='17' width='4' height='3' rx='0.5' fill='%23c9a96e'/><rect x='20' y='17' width='4' height='3' rx='0.5' fill='%23c9a96e'/></svg>" />
-
-  <style>
-    /* ── ROOMS PAGE SPECIFIC STYLES ─────────────────────────── */
-
-    /* Page Header */
-    .rooms-page-header {
-      background: linear-gradient(135deg, #0d0d1a 0%, #1a1028 50%, #0d0d1a 100%);
-      padding: 7rem 0 4rem;
-      text-align: center;
-      position: relative;
-      overflow: hidden;
-    }
-    .rooms-page-header::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(ellipse at center, rgba(201,169,110,0.12) 0%, transparent 70%);
-    }
-    .rooms-page-header .section-badge {
-      display: inline-block;
-      margin-bottom: 1rem;
-    }
-    .rooms-page-header h1 {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(2.2rem, 5vw, 3.5rem);
-      color: #fff;
-      margin-bottom: 1rem;
-      position: relative;
-    }
-    .rooms-page-header h1 span {
-      color: var(--gold, #c9a96e);
-    }
-    .rooms-page-header p {
-      color: rgba(255,255,255,0.65);
-      font-size: 1.1rem;
-      max-width: 550px;
-      margin: 0 auto;
-      position: relative;
-    }
-
-    /* ── FILTER TABS ─────────────────────────────────────────── */
-    .room-filter-bar {
-      display: flex;
-      justify-content: center;
-      gap: 0.75rem;
-      padding: 2rem 1rem;
-      flex-wrap: wrap;
-    }
-    .filter-tab {
-      padding: 0.55rem 1.6rem;
-      border: 1.5px solid rgba(201,169,110,0.4);
-      border-radius: 50px;
-      background: transparent;
-      color: rgba(255,255,255,0.7);
-      font-family: 'Inter', sans-serif;
-      font-size: 0.9rem;
-      cursor: pointer;
-      transition: all 0.25s ease;
-    }
-    .filter-tab:hover,
-    .filter-tab.active {
-      background: var(--gold, #c9a96e);
-      border-color: var(--gold, #c9a96e);
-      color: #0d0d1a;
-      font-weight: 600;
-    }
-
-    /* ── ROOM CARDS GRID ─────────────────────────────────────── */
-    .rooms-showcase {
-      padding: 1rem 0 5rem;
-    }
-    .rooms-showcase .container {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 1.5rem;
-    }
-    .rooms-cards-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-      gap: 2rem;
-    }
-
-    /* ── SINGLE ROOM CARD ────────────────────────────────────── */
-    .room-showcase-card {
-      border-radius: 20px;
-      overflow: hidden;
-      background: #13122a;
-      border: 1px solid rgba(201,169,110,0.15);
-      box-shadow: 0 8px 30px rgba(0,0,0,0.4);
-      transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
-      display: flex;
-      flex-direction: column;
-    }
-    .room-showcase-card:hover {
-      transform: translateY(-8px);
-      box-shadow: 0 20px 50px rgba(0,0,0,0.55);
-      border-color: rgba(201,169,110,0.45);
-    }
-
-    /* Card Image */
-    .rsc-image-wrap {
-      position: relative;
-      overflow: hidden;
-      height: 260px;
-    }
-    .rsc-image-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.5s ease;
-    }
-    .room-showcase-card:hover .rsc-image-wrap img {
-      transform: scale(1.07);
-    }
-    .rsc-badge {
-      position: absolute;
-      top: 1rem;
-      left: 1rem;
-      background: var(--gold, #c9a96e);
-      color: #0d0d1a;
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      padding: 0.3rem 0.85rem;
-      border-radius: 50px;
-    }
-    .rsc-price-pill {
-      position: absolute;
-      bottom: 1rem;
-      right: 1rem;
-      background: rgba(13,13,26,0.85);
-      backdrop-filter: blur(6px);
-      border: 1px solid rgba(201,169,110,0.4);
-      color: var(--gold, #c9a96e);
-      font-size: 0.9rem;
-      font-weight: 600;
-      padding: 0.35rem 0.9rem;
-      border-radius: 50px;
-    }
-
-    /* Card Body */
-    .rsc-body {
-      padding: 1.6rem;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-    }
-    .rsc-type {
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--gold, #c9a96e);
-      margin-bottom: 0.4rem;
-    }
-    .rsc-title {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.5rem;
-      color: #fff;
-      margin: 0 0 0.75rem;
-      line-height: 1.2;
-    }
-    .rsc-desc {
-      font-size: 0.9rem;
-      color: rgba(255,255,255,0.6);
-      line-height: 1.65;
-      margin-bottom: 1.2rem;
-    }
-
-    /* Amenity Tags */
-    .rsc-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-      margin-bottom: 1.4rem;
-    }
-    .rsc-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.3rem;
-      font-size: 0.78rem;
-      color: rgba(255,255,255,0.75);
-      background: rgba(255,255,255,0.06);
-      border: 1px solid rgba(255,255,255,0.1);
-      padding: 0.28rem 0.7rem;
-      border-radius: 6px;
-    }
-
-    /* Card Footer CTA */
-    .rsc-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-top: auto;
-      padding-top: 1rem;
-      border-top: 1px solid rgba(255,255,255,0.07);
-    }
-    .rsc-rate {
-      font-size: 0.85rem;
-      color: rgba(255,255,255,0.5);
-    }
-    .rsc-rate strong {
-      display: block;
-      font-size: 1.4rem;
-      color: #fff;
-      font-family: 'Playfair Display', serif;
-    }
-    .rsc-rate span {
-      font-size: 0.8rem;
-      color: var(--gold, #c9a96e);
-    }
-    .rsc-book-btn {
-      padding: 0.65rem 1.4rem;
-      background: var(--gold, #c9a96e);
-      color: #0d0d1a;
-      border: none;
-      border-radius: 50px;
-      font-family: 'Inter', sans-serif;
-      font-weight: 700;
-      font-size: 0.9rem;
-      cursor: pointer;
-      text-decoration: none;
-      transition: background 0.25s ease, transform 0.2s ease;
-    }
-    .rsc-book-btn:hover {
-      background: #e0ba7a;
-      transform: scale(1.04);
-    }
-
-    /* ── DIVIDER ─────────────────────────────────────────────── */
-    .room-divider {
-      width: 60px;
-      height: 3px;
-      background: var(--gold, #c9a96e);
-      border-radius: 2px;
-      margin: 0 auto 1.5rem;
-    }
-
-    /* ── HIGHLIGHT STRIP ─────────────────────────────────────── */
-    .room-highlights {
-      background: linear-gradient(90deg, rgba(201,169,110,0.08) 0%, rgba(201,169,110,0.03) 100%);
-      border-top: 1px solid rgba(201,169,110,0.15);
-      border-bottom: 1px solid rgba(201,169,110,0.15);
-      padding: 2.5rem 0;
-      margin-bottom: 0;
-    }
-    .highlights-flex {
-      display: flex;
-      justify-content: center;
-      gap: 3rem;
-      flex-wrap: wrap;
-      text-align: center;
-    }
-    .hl-item {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.4rem;
-    }
-    .hl-icon { font-size: 1.8rem; }
-    .hl-label {
-      font-size: 0.82rem;
-      color: rgba(255,255,255,0.55);
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-    }
-    .hl-value {
-      font-size: 1rem;
-      color: #fff;
-      font-weight: 600;
-    }
-
-    /* ── HIDDEN CARD (FOR FILTER) ────────────────────────────── */
-    .room-showcase-card.hidden {
-      display: none;
-    }
-
-    /* ── RESPONSIVE ──────────────────────────────────────────── */
-    @media (max-width: 768px) {
-      .rooms-cards-grid {
-        grid-template-columns: 1fr;
-      }
-      .rsc-image-wrap { height: 220px; }
-      .highlights-flex { gap: 1.5rem; }
-    }
-  </style>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">\n<link rel="stylesheet" type="text/css" href="https://npmcdn.com/flatpickr/dist/themes/dark.css">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/site.css?v=3.0" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23c9a96e'/><path d='M4 24 13 10l5 8 3-4 7 10z' fill='%230d0d1a'/></svg>" />
 </head>
-<body>
 
-<!-- ═══════════════════════════════════ NAVBAR ═══════════════════════════════════ -->
-<nav class="navbar scrolled" id="navbar">
-  <div class="nav-container">
-    <a href="/" class="nav-logo">
-      <img src="vaapi-logo.png" alt="Vaapi Comfort Inn" class="nav-logo-img" />
-    </a>
-    <ul class="nav-links" id="navLinks" style="align-items: center;">
-      <li><a href="/" class="nav-link">Home</a></li>
-      <li><a href="rooms.html" class="nav-link">Rooms</a></li>
-      <li><a href="/#amenities" class="nav-link">Amenities</a></li>
-      <li><a href="/#gallery" class="nav-link">Gallery</a></li>
-      <li><a href="/#contact" class="nav-link">Contact</a></li>
-    </ul>
-    <div class="nav-actions" id="navActions">
-      <a href="tel:+919758008492" class="btn btn-outline">📞 Call Us</a>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="navbar" id="navbar">
+    <a href="/" class="brand"><img src="images/brand/vaapi-logo.png" alt="Vaapi Comfort Inn — home" /></a>
+    <nav aria-label="Main">
+      <ul class="nav-links" id="navLinks">
+        <li><a href="/">Home</a></li>
+        <li><a href="rooms.html" aria-current="page">Rooms</a></li>
+        <li><a href="/#amenities">Amenities</a></li>
+        <li><a href="/#gallery">Gallery</a></li>
+        <li><a href="/#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="nav-actions">
+      <a href="tel:+919758008492" class="nav-phone">+91 97580 08492</a>
       <a href="/#contact" class="btn btn-gold">Book Now</a>
     </div>
-    <button class="hamburger" id="hamburger" onclick="toggleMobileMenu()">
-      <span></span><span></span><span></span>
-    </button>
-  </div>
-</nav>
+    <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button>
+  </header>
 
-<!-- ════════════════════════════════ PAGE HEADER ════════════════════════════════ -->
-<div class="rooms-page-header">
-  <div class="container" style="position:relative;">
-    <span class="section-badge">Accommodations</span>
-    <h1>Our <span>Rooms</span> &amp; Suites</h1>
-    <p>Handcrafted spaces designed for comfort, elegance, and unforgettable memories</p>
-  </div>
-</div>
+  <main id="main">
+    <section class="page-hero">
+      <img src="images/property/View_5.webp" alt="Vaapi Comfort Inn in evening sun below the mountains" fetchpriority="high" />
+      <div>
+        <p class="eyebrow">Accommodations</p>
+        <h1>Our rooms &amp; <em>rates</em></h1>
+      </div>
+    </section>
 
-<!-- ════════════════════════════ HIGHLIGHT STRIP ════════════════════════════════ -->
-<div class="room-highlights" style="background:linear-gradient(135deg,#0d0d1a,#1a1028);">
-  <div class="container">
-    <div class="highlights-flex">
-      <div class="hl-item">
-        <span class="hl-icon">🛏️</span>
-        <span class="hl-label">Room Types</span>
-        <span class="hl-value">3 Categories</span>
-      </div>
-      <div class="hl-item">
-        <span class="hl-icon">🌄</span>
-        <span class="hl-label">Views</span>
-        <span class="hl-value">Mountain &amp; Garden</span>
-      </div>
-      <div class="hl-item">
-        <span class="hl-icon">🍳</span>
-        <span class="hl-label">Breakfast</span>
-        <span class="hl-value">Complimentary</span>
-      </div>
-      <div class="hl-item">
-        <span class="hl-icon">🕐</span>
-        <span class="hl-label">Check-in</span>
-        <span class="hl-value">1:00 PM</span>
-      </div>
-      <div class="hl-item">
-        <span class="hl-icon">🕚</span>
-        <span class="hl-label">Check-out</span>
-        <span class="hl-value">11:00 AM</span>
-      </div>
-    </div>
-  </div>
-</div>
+    <dl class="facts">
+      <div><dt>Room types</dt><dd>Three</dd></div>
+      <div><dt>Check-in</dt><dd>1:00 PM</dd></div>
+      <div><dt>Check-out</dt><dd>11:00 AM</dd></div>
+      <div><dt>Breakfast</dt><dd>Optional with every room</dd></div>
+      <div><dt>Service</dt><dd>24/7, free WiFi</dd></div>
+    </dl>
 
-<!-- ════════════════════════════ FILTER TABS ════════════════════════════════════ -->
-<div style="background:linear-gradient(135deg,#0d0d1a,#1a1028);">
-  <div class="room-filter-bar">
-    <button class="filter-tab active" id="filterAll" onclick="filterRooms('all')">All Rooms</button>
-    <button class="filter-tab" id="filterDeluxe" onclick="filterRooms('Deluxe')">Deluxe</button>
-    <button class="filter-tab" id="filterPremium" onclick="filterRooms('Premium')">Premium</button>
-    <button class="filter-tab" id="filterFamily" onclick="filterRooms('Family')">Family</button>
-  </div>
-</div>
-
-<!-- ════════════════════════════ ROOMS SHOWCASE ═════════════════════════════════ -->
-<section class="rooms-showcase section-dark">
-  <div class="container">
-    <div style="text-align:center; margin-bottom:2.5rem;">
-      <div class="room-divider"></div>
-      <p style="color:rgba(255,255,255,0.5);font-size:0.9rem;">All rooms include complimentary breakfast, high-speed WiFi &amp; 24/7 service</p>
+    <div class="tabs room-tabs" id="roomTabs" role="group" aria-label="Filter rooms">
+      <button type="button" data-filter="all" aria-pressed="true">All rooms</button>
+      <button type="button" data-filter="Deluxe" aria-pressed="false">Deluxe</button>
+      <button type="button" data-filter="Premium" aria-pressed="false">Premium</button>
+      <button type="button" data-filter="Family" aria-pressed="false">Family</button>
     </div>
 
-    <div class="rooms-cards-grid" id="roomsShowcaseGrid">
+    <section class="section light">
 
-      <!-- ═══ CARD 1 — DELUXE ROOM ═══ -->
-      <div class="room-showcase-card" data-type="Deluxe" id="cardDeluxe">
-        <div class="rsc-image-wrap">
-          <img src="Deluxe.webp" alt="Deluxe Room at Vaapi Comfort Inn" loading="lazy" />
-          <span class="rsc-badge">Most Popular</span>
-          <span class="rsc-price-pill">From ₹4,500 + Taxes / night</span>
+      <article class="room" data-type="Deluxe">
+        <div class="room-photos">
+          <button type="button" class="shot" data-caption="Deluxe Room"><img src="images/rooms/Deluxe.webp" alt="Deluxe Room with king bed, TV and garden-facing window" /><span>Enlarge</span></button>
+          <button type="button" class="shot" data-caption="Deluxe Room"><img src="images/rooms/Room_1.webp" alt="Deluxe Room with window seating and desk" loading="lazy" /><span>Enlarge</span></button>
+          <button type="button" class="shot" data-caption="Deluxe Room"><img src="images/rooms/Room_2.webp" alt="Deluxe Room bed in morning light" loading="lazy" /><span>Enlarge</span></button>
         </div>
-        <div class="rsc-body">
-          <div class="rsc-type">Deluxe</div>
-          <h2 class="rsc-title">Deluxe Room</h2>
-          <p class="rsc-desc">Spacious and elegantly appointed with natural wood interiors, a plush king-size bed, and a private balcony overlooking lush mountain greenery. Perfect for couples and leisure travellers seeking comfort with style.</p>
-          
-          <div style="background:rgba(201,169,110,0.1); border:1px solid rgba(201,169,110,0.2); padding: 12px; border-radius: 8px; margin-bottom: 1.2rem; font-size: 0.9rem;">
-            <div style="display:flex; justify-content:space-between; margin-bottom: 6px;">
-              <span style="color:rgba(255,255,255,0.7);"><strong>Room Only:</strong></span> <span style="color:#fff;">₹4,500 + Taxes</span>
-            </div>
-            <div style="display:flex; justify-content:space-between; margin-bottom: 6px;">
-              <span style="color:rgba(255,255,255,0.7);"><strong>With Breakfast:</strong></span> <span style="color:#fff;">₹5,000 + Taxes</span>
-            </div>
-            <div style="font-size: 0.75rem; color:var(--gold); text-align:right;">* Per night on double sharing basis</div>
-          </div>
+        <div class="room-info" data-reveal>
+          <h2>Deluxe Room</h2>
+          <p class="lede">Spacious and bright, with a king-size bed and a seating corner by the window. For couples and leisure travellers.</p>
+          <table class="rates">
+            <caption>Per night on double sharing basis</caption>
+            <tr><th scope="row">Room only</th><td>₹4,500 <small>+ taxes</small></td></tr>
+            <tr><th scope="row">With breakfast</th><td>₹5,000 <small>+ taxes</small></td></tr>
+          </table>
+          <ul class="features">
+            <li>King bed</li><li>Smart TV</li><li>Garden view</li><li>Free WiFi</li>
+          </ul>
+          <a href="/?room=Deluxe#contact" class="btn btn-gold">Request Deluxe</a>
+        </div>
+      </article>
 
-          <div class="rsc-tags">
-            <span class="rsc-tag">🛏️ King Bed</span>
-            <span class="rsc-tag">📺 Smart TV</span>
-            <span class="rsc-tag">🌲 Garden View</span>
-            <span class="rsc-tag">📶 Free WiFi</span>
-            <span class="rsc-tag">🍳 Breakfast</span>
-          </div>
-          <div class="rsc-footer">
-            <div class="rsc-rate">
-              Starting at
-              <strong>₹4,500</strong>
-              <span>+ Taxes / night</span>
-            </div>
-            <a href="/#contact" class="rsc-book-btn">Book Now →</a>
-          </div>
+      <article class="room" data-type="Premium">
+        <div class="room-photos pair">
+          <button type="button" class="shot" data-caption="Premium Room With Balcony"><img src="images/rooms/Suites.webp" alt="Premium Room with high timber ceiling and balcony" loading="lazy" /><span>Enlarge</span></button>
+          <button type="button" class="shot" data-caption="Premium Room With Balcony"><img src="images/rooms/Room_4.webp" alt="Sunlit Premium Room with open balcony door" loading="lazy" /><span>Enlarge</span></button>
         </div>
+        <div class="room-info" data-reveal>
+          <h2>Premium Room With Balcony</h2>
+          <p class="lede">An expansive room with comfortable furnishings, natural light and a private balcony. Relax and feel at home in the hills.</p>
+          <table class="rates">
+            <caption>Per night on double sharing basis</caption>
+            <tr><th scope="row">Room only</th><td>₹5,000 <small>+ taxes</small></td></tr>
+            <tr><th scope="row">With breakfast</th><td>₹5,500 <small>+ taxes</small></td></tr>
+          </table>
+          <ul class="features">
+            <li>King bed</li><li>Private balcony</li><li>Mountain view</li><li>AC and fan</li><li>Smart TV</li><li>Free WiFi</li>
+          </ul>
+          <a href="/?room=Premium#contact" class="btn btn-gold">Request Premium</a>
+        </div>
+      </article>
+
+      <article class="room" data-type="Family">
+        <div class="room-photos">
+          <button type="button" class="shot" data-caption="Family Room"><img src="images/rooms/Room_6.webp" alt="Family Room with a door through to the second bedroom" loading="lazy" /><span>Enlarge</span></button>
+          <button type="button" class="shot" data-caption="Family Room"><img src="images/rooms/Executive%20Suites.webp" alt="Family Room with sofa and balcony door" loading="lazy" /><span>Enlarge</span></button>
+          <button type="button" class="shot" data-caption="Family Room"><img src="images/rooms/Room_5.webp" alt="Family Room dressing area and connecting door" loading="lazy" /><span>Enlarge</span></button>
+        </div>
+        <div class="room-info" data-reveal>
+          <h2>Family Room (4 Bedded)</h2>
+          <p class="lede">For a group of four, with four comfortable beds, a private balcony and ample room to relax together.</p>
+          <table class="rates">
+            <caption>Per night on double sharing basis</caption>
+            <tr><th scope="row">Room only</th><td>₹8,000 <small>+ taxes</small></td></tr>
+            <tr><th scope="row">With breakfast</th><td>₹9,000 <small>+ taxes</small></td></tr>
+          </table>
+          <ul class="features">
+            <li>Four beds</li><li>Private balcony</li><li>Lake view</li><li>AC and fan</li><li>Smart TV</li><li>Free WiFi</li>
+          </ul>
+          <a href="/?room=Family#contact" class="btn btn-gold">Request Family</a>
+        </div>
+      </article>
+    </section>
+
+    <section class="section help" data-reveal>
+      <h2>Can't decide? <em>Let us help.</em></h2>
+      <p class="lede">Our team is available 24/7 to help you choose the right room for your stay.</p>
+      <div class="location-actions">
+        <a href="tel:+919758008492" class="btn btn-line">Call +91 97580 08492</a>
+        <a href="/?room=Any%20Room#contact" class="btn btn-gold">Request a Booking</a>
       </div>
+    </section>
+  </main>
 
-      <!-- ═══ CARD 2 — PREMIUM ROOM ═══ -->
-      <div class="room-showcase-card" data-type="Premium" id="cardPremium">
-        <div class="rsc-image-wrap">
-          <img src="Suites.webp" alt="Premium Room With Balcony at Vaapi Comfort Inn" loading="lazy" />
-          <span class="rsc-badge" style="background:#4f46e5;color:#fff;">Premium</span>
-          <span class="rsc-price-pill">From ₹5,000 + Taxes / night</span>
-        </div>
-        <div class="rsc-body">
-          <div class="rsc-type">Premium Room</div>
-          <h2 class="rsc-title">Premium Room With Balcony</h2>
-          <p class="rsc-desc">An expansive premium room with comfortable furnishings, natural light, and a private balcony. Relax and feel right at home in the beautiful hills of Nainital.</p>
-          
-          <div style="background:rgba(201,169,110,0.1); border:1px solid rgba(201,169,110,0.2); padding: 12px; border-radius: 8px; margin-bottom: 1.2rem; font-size: 0.9rem;">
-            <div style="display:flex; justify-content:space-between; margin-bottom: 6px;">
-              <span style="color:rgba(255,255,255,0.7);"><strong>Room Only:</strong></span> <span style="color:#fff;">₹5,000 + Taxes</span>
-            </div>
-            <div style="display:flex; justify-content:space-between; margin-bottom: 6px;">
-              <span style="color:rgba(255,255,255,0.7);"><strong>With Breakfast:</strong></span> <span style="color:#fff;">₹5,500 + Taxes</span>
-            </div>
-            <div style="font-size: 0.75rem; color:var(--gold); text-align:right;">* Per night on double sharing basis</div>
-          </div>
-
-          <div class="rsc-tags">
-            <span class="rsc-tag">🛏️ King Bed</span>
-            <span class="rsc-tag">🌅 Private Balcony</span>
-            <span class="rsc-tag">🌄 Mountain View</span>
-            <span class="rsc-tag">❄️ AC + Fan</span>
-            <span class="rsc-tag">📶 Free WiFi</span>
-            <span class="rsc-tag">🍳 Breakfast</span>
-            <span class="rsc-tag">📺 Smart TV</span>
-          </div>
-          <div class="rsc-footer">
-            <div class="rsc-rate">
-              Starting at
-              <strong>₹5,000</strong>
-              <span>+ Taxes / night</span>
-            </div>
-            <a href="/#contact" class="rsc-book-btn">Book Now →</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- ═══ CARD 3 — FAMILY ROOM ═══ -->
-      <div class="room-showcase-card" data-type="Family" id="cardFamily">
-        <div class="rsc-image-wrap">
-          <img src="Executive%20Suites.webp" alt="Family Room at Vaapi Comfort Inn" loading="lazy" />
-          <span class="rsc-badge" style="background:linear-gradient(135deg,#c9a96e,#e0ba7a);color:#0d0d1a;">Luxury</span>
-          <span class="rsc-price-pill">From ₹8,000 + Taxes / night</span>
-        </div>
-        <div class="rsc-body">
-          <div class="rsc-type">Family Room</div>
-          <h2 class="rsc-title">Family Room (4 Bedded)</h2>
-          <p class="rsc-desc">The ultimate family comfort at Vaapi Comfort Inn. Perfect for a group of 4, this spacious suite features four incredibly comfortable beds, a private balcony, and ample room to relax and make memories.</p>
-          
-          <div style="background:rgba(201,169,110,0.1); border:1px solid rgba(201,169,110,0.2); padding: 12px; border-radius: 8px; margin-bottom: 1.2rem; font-size: 0.9rem;">
-            <div style="display:flex; justify-content:space-between; margin-bottom: 6px;">
-              <span style="color:rgba(255,255,255,0.7);"><strong>Room Only:</strong></span> <span style="color:#fff;">₹8,000 + Taxes</span>
-            </div>
-            <div style="display:flex; justify-content:space-between; margin-bottom: 6px;">
-              <span style="color:rgba(255,255,255,0.7);"><strong>With Breakfast:</strong></span> <span style="color:#fff;">₹9,000 + Taxes</span>
-            </div>
-            <div style="font-size: 0.75rem; color:var(--gold); text-align:right;">* Per night on double sharing basis</div>
-          </div>
-
-          <div class="rsc-tags">
-            <span class="rsc-tag">🛏️ 4 Beds</span>
-            <span class="rsc-tag">🌅 Private Balcony</span>
-            <span class="rsc-tag">👨‍👩‍👧‍👦 Family Sized</span>
-            <span class="rsc-tag">🌊 Lake View</span>
-            <span class="rsc-tag">❄️ AC + Fan</span>
-            <span class="rsc-tag">📶 Free WiFi</span>
-            <span class="rsc-tag">🍳 Breakfast</span>
-            <span class="rsc-tag">📺 Smart TV</span>
-          </div>
-          <div class="rsc-footer">
-            <div class="rsc-rate">
-              Starting at
-              <strong>₹8,000</strong>
-              <span>+ Taxes / night</span>
-            </div>
-            <a href="/#contact" class="rsc-book-btn">Book Now →</a>
-          </div>
-        </div>
-      </div>
-
-    </div><!-- /rooms-cards-grid -->
-
-    <!-- CTA Strip -->
-    <div style="text-align:center; margin-top:3.5rem; padding:2.5rem; background:rgba(201,169,110,0.06); border:1px solid rgba(201,169,110,0.2); border-radius:16px;">
-      <h3 style="font-family:'Playfair Display',serif;color:#fff;font-size:1.5rem;margin-bottom:0.6rem;">Can't decide? Let us help.</h3>
-      <p style="color:rgba(255,255,255,0.55);margin-bottom:1.5rem;">Our team is available 24/7 to help you choose the perfect room for your stay.</p>
-      <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
-        <a href="tel:+919758008492" class="btn btn-outline">📞 Call +91-9758008492</a>
-        <a href="/#contact" class="btn btn-gold">Request a Booking →</a>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<!-- ════════════════════════════════ FOOTER ══════════════════════════════════════ -->
-<footer class="footer">
-  <div class="container">
+  <footer class="footer">
     <div class="footer-grid">
-      <div class="footer-brand">
-        <div class="footer-logo">
-          <img src="vaapi-logo.png" alt="Vaapi Comfort Inn" style="height:60px;filter:brightness(0) invert(1);opacity:0.9;" />
-        </div>
-        <p>Luxury hospitality nestled in the hills of Nainital, Uttarakhand. Your comfort is our promise.</p>
-        <div class="social-links" style="display: flex; gap: 1rem; align-items: center; margin-top: 1rem;">
-            <a href="https://www.facebook.com/profile.php?id=100088685427722" target="_blank" aria-label="Facebook" style="color:var(--gold); font-size:1.5rem; transition: transform 0.3s ease;"><i class="fab fa-facebook"></i></a>
-            <a href="https://www.instagram.com/vaapi_comfort_inn?igsh=MTFwemt3d2prcDZqMw==" target="_blank" aria-label="Instagram" style="color:var(--gold); font-size:1.5rem; transition: transform 0.3s ease;"><i class="fab fa-instagram"></i></a>
-            <a href="#" aria-label="Twitter" style="color:var(--gold); font-size:1.5rem; transition: transform 0.3s ease;"><i class="fab fa-twitter"></i></a>
-            <a href="https://wa.me/919758008492" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" style="color:var(--gold); font-size:1.5rem; transition: transform 0.3s ease;"><i class="fab fa-whatsapp"></i></a>
-        </div>
+      <div>
+        <a href="/" class="brand"><img src="images/brand/vaapi-logo.png" alt="Vaapi Comfort Inn" loading="lazy" /></a>
+        <p>A unit of SAM Hotels. Hospitality in the hills of Nainital, Uttarakhand.</p>
       </div>
-
-      <div class="footer-col">
-        <h4>Quick Links</h4>
+      <div>
+        <h4>Explore</h4>
         <ul>
           <li><a href="/">Home</a></li>
-          <li><a href="rooms.html">All Rooms</a></li>
           <li><a href="/#amenities">Amenities</a></li>
           <li><a href="/#gallery">Gallery</a></li>
+          <li><a href="/#location">Location</a></li>
         </ul>
       </div>
-
-      <div class="footer-col">
-        <h4>Room Types</h4>
+      <div>
+        <h4>Rooms</h4>
         <ul>
-          <li><a href="rooms.html?type=Deluxe">Deluxe Rooms</a></li>
-          <li><a href="rooms.html?type=Premium">Premium Rooms With Balcony</a></li>
-          <li><a href="rooms.html?type=Family">Family Rooms (4 Bedded)</a></li>
+          <li><a href="rooms.html?type=Deluxe">Deluxe</a></li>
+          <li><a href="rooms.html?type=Premium">Premium With Balcony</a></li>
+          <li><a href="rooms.html?type=Family">Family (4 Bedded)</a></li>
         </ul>
       </div>
-
-      <div class="footer-col">
-        <h4>Contact</h4>
+      <div>
+        <h4>Connect</h4>
         <ul>
-          <li><a href="tel:+919758008492">+91-9758008492</a></li>
+          <li><a href="tel:+919758008492">+91 97580 08492</a></li>
           <li><a href="mailto:vaapi2019@gmail.com">vaapi2019@gmail.com</a></li>
-          <li><a href="/#contact">Book a Room</a></li>
+          <li><a href="https://wa.me/919758008492" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
+          <li><a href="https://www.instagram.com/vaapi_comfort_inn/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+          <li><a href="https://www.facebook.com/profile.php?id=100088685427722" target="_blank" rel="noopener noreferrer">Facebook</a></li>
         </ul>
       </div>
     </div>
-
     <div class="footer-bottom">
-      <p>&copy; 2024 Vaapi Comfort Inn. All rights reserved. Made with ❤️ in Uttarakhand, India.</p>
+      <span>&copy; 2026 Vaapi Comfort Inn. All rights reserved.</span>
+      <span>Naukuchiatal, Nainital, Uttarakhand</span>
     </div>
-  </div>
-</footer>
+  </footer>
 
-<div class="toast" id="toast"></div>
+  <dialog class="lightbox" id="lightbox" aria-label="Photograph viewer">
+    <button type="button" class="lb-close" aria-label="Close">✕</button>
+    <img alt="" />
+    <div class="lightbox-bar">
+      <button type="button" class="lb-prev" aria-label="Previous photograph">←</button>
+      <p></p>
+      <button type="button" class="lb-next" aria-label="Next photograph">→</button>
+    </div>
+  </dialog>
 
-<script src="js/api.js?v=2.0"></script>
-<script src="js/main.js?v=2.3"></script>
-<script>
-  // ── FILTER TABS ──────────────────────────────────────────────
-  function filterRooms(type) {
-    // Update active tab
-    document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
-    const tabMap = { all: 'filterAll', Deluxe: 'filterDeluxe', Premium: 'filterPremium', Family: 'filterFamily' };
-    const activeTab = document.getElementById(tabMap[type]);
-    if (activeTab) activeTab.classList.add('active');
+  <a class="whatsapp-float" href="https://wa.me/919758008492" target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1.1 2.7.1.2 1.9 2.9 4.6 4 1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2s.2-1.1.2-1.2l-.6-.3Z"/></svg>
+  </a>
 
-    // Show/hide cards
-    document.querySelectorAll('.room-showcase-card').forEach(card => {
-      if (type === 'all' || card.dataset.type === type) {
-        card.classList.remove('hidden');
-      } else {
-        card.classList.add('hidden');
-      }
-    });
-  }
+  <nav class="action-bar" aria-label="Quick contact">
+    <a href="tel:+919758008492">Call</a>
+    <a href="https://wa.me/919758008492" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+    <a href="/#contact">Book Now</a>
+  </nav>
 
-  // ── AUTO-FILTER FROM URL ?type=XXX ─────────────────────────
-  document.addEventListener('DOMContentLoaded', () => {
-    const params = new URLSearchParams(window.location.search);
-    const type = params.get('type');
-    if (type) filterRooms(type);
-  });
-
-  // ── MOBILE MENU (Now handled globally in main.js) ───────────
-  // function toggleMobileMenu() removed to avoid duplicate
-</script>
-
-<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
-<!-- Vercel Web Analytics -->
-<script> window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); }; </script>
-<script defer src="/_vercel/insights/script.js"></script>
+  <script src="js/api.js?v=3.0"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="js/main.js?v=3.0"></script>
+  <!-- Vercel Web Analytics -->
+  <script> window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); }; </script>
+  <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

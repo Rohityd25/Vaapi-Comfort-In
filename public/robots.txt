@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://vaapi-comfort-in.vercel.app/sitemap.xml
+Sitemap: https://vaapicomfortinn.com/sitemap.xml

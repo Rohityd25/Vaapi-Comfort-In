@@ -4,3 +4,5 @@ node_modules/
 .DS_Store
 Thumbs.db
 push_to_github.ps1
+# old and duplicate files, kept on this computer only
+archive/

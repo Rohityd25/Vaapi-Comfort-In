@@ -52,7 +52,7 @@ const uploadRoomImage = async (req, res) => {
   } catch (error) {
     // ── Fallback: Save to local /uploads folder if Cloudinary fails ──
     const filename       = `room_${Date.now()}${path.extname(file.name)}`;
-    const uploadDir      = path.join(__dirname, '..', 'uploads', 'rooms');
+    const uploadDir      = path.join(__dirname, '..', '..', 'uploads', 'rooms');
 
     // Create directory if it doesn't exist
     if (!fs.existsSync(uploadDir)) {
@@ -80,7 +80,7 @@ const deleteRoomImage = async (req, res) => {
     res.status(200).json({ success: true, message: 'Image deleted from Cloudinary.' });
   } catch (error) {
     // Try local delete
-    const localPath = path.join(__dirname, '..', 'uploads', 'rooms', public_id);
+    const localPath = path.join(__dirname, '..', '..', 'uploads', 'rooms', public_id);
     if (fs.existsSync(localPath)) {
       fs.unlinkSync(localPath);
     }

@@ -13,7 +13,7 @@ This guide is specifically written for beginners. It will explain exactly how th
 To see the website on your own computer, you need to "run the local server". 
 
 1. Open your terminal or command prompt.
-2. Make sure you are inside the `Vaapi-Hotel-main` folder.
+2. Make sure you are inside the project folder.
 3. Type the following command and press Enter:
    ```bash
    npm run dev
@@ -33,22 +33,34 @@ When you open the project in your code editor (like VS Code), you will see sever
 Vaapi-Comfort-In/
 │
 ├── public/                 # 🌐 THE FRONTEND (What the user sees in the browser)
-│   ├── index.html          # The main homepage (Hero, Amenities, Contact form)
-│   ├── rooms.html          # The page that lists all the specific room details
-│   ├── css/                
-│   │   └── style.css       # The styling file (Colors, Fonts, Layouts, Animations)
-│   ├── js/                 
-│   │   ├── main.js         # JavaScript for the homepage (Slideshow, Menus)
-│   │   ├── rooms.js        # JavaScript for filtering rooms
-│   │   └── api.js          # Helper code for sending the contact form
-│   ├── [Images...]         # All the .jpg, .png, and .jpeg files live here!
+│   ├── index.html          # The main homepage
+│   ├── rooms.html          # Room details and rates
+│   ├── css/site.css        # Colors, fonts, layouts
+│   ├── js/
+│   │   ├── main.js         # Menu, gallery, booking form, animations
+│   │   └── api.js          # Small helpers (pop-up messages, header on scroll)
+│   ├── images/
+│   │   ├── brand/          # Logo
+│   │   ├── property/       # Building, gate, aerial views
+│   │   ├── rooms/          # Bedrooms and bathroom
+│   │   ├── interiors/      # Lobby, restaurant, conference hall
+│   │   └── garden/         # Lawn and outdoor seating
+│   ├── robots.txt          # For search engines (must stay here)
+│   └── sitemap.xml         # For search engines (must stay here)
 │
-├── api/
-│   └── index.js            # ⚙️ THE BACKEND (The server that runs the website)
+├── api/index.js            # ⚙️ THE SERVER that runs the website
+│
+├── backend/                # 🗄️ Database version (accounts, bookings, payments). NOT connected today
+├── scripts/                # Helper tools: image converter, old one-time GitHub setup
+├── docs/                   # Redesign notes and the list of moved files
+├── archive/                # Old and duplicate files. Not uploaded to GitHub
 │
 ├── package.json            # 📦 The "Menu" of your project (lists dependencies/commands)
-└── package-lock.json       # Exact versions of the tools used
+├── package-lock.json       # Exact versions of the tools used
+└── vercel.json             # Hosting settings
 ```
+
+> ⚠️ Do not run `scripts/setup-github.sh` as it is. It was written for another computer: it changes your global Git name, rewrites `.gitignore` and pushes to GitHub.
 
 ---
 
@@ -61,47 +73,39 @@ You can easily change the website by editing the code. Whenever you save a file,
 2. Scroll to find the text you want to change. For example, to change the main title:
    *Find this:*
    ```html
-   <h1 class="hero-title hero-name">
-     Vaapi Comfort Inn
-   </h1>
+   <h1><span>Vaapi</span> <span>Comfort Inn</span></h1>
    ```
    *Change it to:*
    ```html
-   <h1 class="hero-title hero-name">
-     My Custom Hotel name!
-   </h1>
+   <h1><span>My Custom</span> <span>Hotel name!</span></h1>
    ```
 3. Save the file and refresh your browser.
 
 ### 🖼️ B. How to Change Images
-There are two ways images are used in this project:
-1. **HTML Images (`<img>` tags):** 
-   - Example: The gallery or the amenities section in `public/index.html`. 
-   - To change it, replace the URL in `src="..."`. You can put your own image inside the `public/` folder (e.g., `my-photo.jpg`) and change the code to `<img src="my-photo.jpg" />`.
-2. **CSS Background Images:**
-   - Example: The large hero slideshow images at the top of the homepage.
-   - Look inside `public/index.html` for `<div class="hero-slide" style="... background-image:url('hotel-day.jpg'); ...">` 
-   - Change `hotel-day.jpg` to the name of your new image file located in the `public/` folder.
+1. Put your photo in the matching folder inside `public/images/`.
+2. In `public/index.html` or `public/rooms.html`, change the `src="..."`, for example `<img src="images/rooms/my-photo.jpg" />`.
+3. Some photos appear in more than one place, so search both files for the old name.
+4. Match capital letters exactly. The live server treats `Photo.jpg` and `photo.jpg` as different files.
 
 ### 🎨 C. How to Change Colors and Branding
-All the colors for the website are conveniently located at the very top of `public/css/style.css` using "CSS Variables". 
+All the colors for the website are at the very top of `public/css/site.css`, using "CSS Variables". 
 
-1. Open `public/css/style.css`.
+1. Open `public/css/site.css`.
 2. Look at the top for the `:root` section:
    ```css
    :root {
-     --gold:       #c9a96e;      /* The main gold color */
-     --dark-bg:    #0d0d1a;      /* The darkest background color */
-     --text-primary: #f0ece4;    /* The color of main text */
+     --gold:  #c9a96e;   /* The main gold color */
+     --ink:   #0d0d1a;   /* The darkest background color */
+     --ivory: #f0ece4;   /* Light sections, and text on dark */
      /* ... */
    }
    ```
 3. Change the Hex Code (e.g., `#c9a96e`) to any color you like (e.g., `#ff0000` for bright red). 
-4. Because variables are used, changing it here will **magically update the color everywhere** across the entire website!
+4. Because variables are used, changing it here updates the color across the whole website.
 
 ### 🛏️ D. How to Change Room Pricing or Room Types
 Since this website specifically avoids confusing databases to be beginner-friendly, you change the rooms directly in the HTML.
-1. To change the homepage room cards: open `public/index.html` and look for the `<!-- ROOM CATEGORIES -->` section. Edit the text like `From ₹2,200/night`.
+1. To change the homepage rooms: open `public/index.html` and look for the `<!-- Rooms -->` section. Edit text like `₹4,500`.
 2. To change the detailed rooms page: open `public/rooms.html`.
 
 ---
@@ -114,7 +118,7 @@ If you scroll to the bottom, there is a "Contact Us" / Booking Request form.
 - If you want to connect it to your own email:
   1. Go to [Web3Forms Website](https://web3forms.com/).
   2. Create a free Access Key for your email address.
-  3. You will add this key inside the `api.js` or `main.js` files where forms are handled.
+  3. Save it as `WEB3FORMS_KEY` in your `.env` file, and in your Vercel project settings.
 
 ---
 

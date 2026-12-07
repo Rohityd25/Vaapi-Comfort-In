@@ -2,7 +2,7 @@
  * =============================================
  *  HOTEL VAPI - DATABASE SEED SCRIPT
  * =============================================
- * Run with: node seed.js
+ * Run with: npm run seed
  * Seeds: Admin user, Guest user, 9 sample rooms
  */
 

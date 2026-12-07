@@ -8,7 +8,8 @@ const sharp = require('sharp');
 const fs    = require('fs');
 const path  = require('path');
 
-const PUBLIC_DIR = path.join(__dirname, 'public');
+const ROOT_DIR   = path.join(__dirname, '..');
+const PUBLIC_DIR = path.join(ROOT_DIR, 'public');
 
 // Files & folders to update references in
 const TEXT_EXTS = ['.html', '.css', '.js', '.xml'];
@@ -17,10 +18,11 @@ const TEXT_EXTS = ['.html', '.css', '.js', '.xml'];
 const SKIP = new Set(['vaapi-logo.png']);
 
 async function main() {
-  const files = fs.readdirSync(PUBLIC_DIR);
+  // includes sub-folders such as images/rooms; forward slashes to match the HTML
+  const files = fs.readdirSync(PUBLIC_DIR, { recursive: true }).map(f => f.split(path.sep).join('/'));
   const images = files.filter(f => {
     const ext = path.extname(f).toLowerCase();
-    return ['.jpg', '.jpeg', '.png'].includes(ext) && !SKIP.has(f);
+    return ['.jpg', '.jpeg', '.png'].includes(ext) && !SKIP.has(path.basename(f));
   });
 
   console.log(`\nFound ${images.length} images to convert:\n`);
@@ -57,7 +59,7 @@ async function main() {
   // ── Update references in all text files ─────────────────────────
   console.log('\nUpdating references in HTML / CSS / JS files...\n');
 
-  const walkDirs = [PUBLIC_DIR, path.join(__dirname, 'public', 'css'), path.join(__dirname, 'public', 'js')];
+  const walkDirs = [PUBLIC_DIR, path.join(PUBLIC_DIR, 'css'), path.join(PUBLIC_DIR, 'js')];
   const seen = new Set();
 
   for (const dir of walkDirs) {
@@ -79,7 +81,7 @@ async function main() {
 
       if (changed) {
         fs.writeFileSync(fullPath, content, 'utf8');
-        console.log(`  ✔ Updated: ${path.relative(__dirname, fullPath)}`);
+        console.log(`  ✔ Updated: ${path.relative(ROOT_DIR, fullPath)}`);
       }
     }
   }
