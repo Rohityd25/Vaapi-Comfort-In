@@ -22,6 +22,10 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(morgan('dev'));
 
+// ── SEO Canonical Redirects ─────────────────────────────────────────────────────
+app.get('/index.html', (req, res) => res.redirect(301, '/'));
+app.get('/rooms', (req, res) => res.redirect(301, '/rooms.html'));
+
 // ── Serve Frontend ──────────────────────────────────────────────────────────────
 app.use(express.static(path.join(__dirname, '../public'), {
   setHeaders: (res, path) => {
@@ -201,10 +205,15 @@ app.get('/api/health', (req, res) => {
   res.json({ success: true, message: 'Vaapi Comfort Inn API is running!', mode: 'static' });
 });
 
-// ── SPA Fallback ────────────────────────────────────────────────────────────────
+// ── Unknown API Routes ──────────────────────────────────────────────────────────
+app.all('/api/*', (req, res) => {
+  res.status(404).json({ success: false, message: 'API endpoint not found' });
+});
+
+// ── 404 Fallback (prevents soft-404 indexing) ───────────────────────────────────
 app.get('*', (req, res) => {
   res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
-  res.sendFile(path.join(__dirname, '../public', 'index.html'));
+  res.status(404).sendFile(path.join(__dirname, '../public', '404.html'));
 });
 
 // ── Start ───────────────────────────────────────────────────────────────────────
