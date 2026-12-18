@@ -98,13 +98,14 @@ h2 em, h1 em { font-style: italic; color: var(--gold); }
   transition: background-color .35s var(--ease), height .35s var(--ease), box-shadow .35s;
 }
 .navbar.scrolled { height: 4.5rem; background: var(--ink); box-shadow: 0 1px 0 var(--line); }
-/* The logo keeps its own colours, so it sits on an ivory plate */
+/* Transparent logo sits directly on the header and footer */
 .brand {
-  position: relative; z-index: 2; align-self: start;
-  background: var(--ivory); padding: .75rem 1rem .65rem; border-radius: 0 0 3px 3px;
+  position: relative; z-index: 2; align-self: center;
+  display: inline-flex; align-items: center;
+  padding: .25rem 0;
 }
-.brand img { height: 4.6rem; width: auto; transition: height .35s var(--ease); }
-.navbar.scrolled .brand img { height: 3.5rem; }
+.brand img { height: 4.1rem; width: auto; filter: drop-shadow(0 2px 10px rgba(13,13,26,.65)); transition: height .35s var(--ease); }
+.navbar.scrolled .brand img { height: 3.35rem; }
 .nav-links { display: flex; justify-content: flex-end; gap: 2.25rem; }
 .nav-links a { font-size: .85rem; font-weight: 400; padding: .4rem 0; background: linear-gradient(var(--gold), var(--gold)) left bottom / 0 1px no-repeat; transition: background-size .35s var(--ease); }
 .nav-links a:hover, .nav-links a[aria-current="page"] { background-size: 100% 1px; }
@@ -118,8 +119,8 @@ h2 em, h1 em { font-style: italic; color: var(--gold); }
 /* ── Hero ─────────────────────────────────────────────── */
 .hero { position: relative; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; isolation: isolate; }
 .hero-media { position: absolute; inset: 0; z-index: -2; }
-.hero-media img { width: 100%; height: 100%; object-fit: cover; object-position: 48% 60%; }
-.hero::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to bottom, rgba(13,13,26,.25) 0%, rgba(13,13,26,0) 30%, rgba(13,13,26,.55) 66%, var(--ink) 100%); }
+.hero-media img { width: 100%; height: 100%; object-fit: cover; object-position: 56% 42%; }
+.hero::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to bottom, rgba(13,13,26,.48) 0%, rgba(13,13,26,.14) 24%, rgba(13,13,26,0) 40%, rgba(13,13,26,.58) 68%, var(--ink) 100%); }
 .hero-copy { padding: 8rem var(--gutter) 2.5rem; }
 .hero-copy p { font-size: .75rem; letter-spacing: .3em; text-transform: uppercase; font-weight: 500; color: var(--gold-light); text-shadow: 0 1px 12px rgba(13,13,26,.8); }
 .hero h1 { font-size: clamp(3.1rem, 9.5vw, 9.5rem); line-height: .98; letter-spacing: -.025em; margin: 1rem 0 1.25rem; text-shadow: 0 6px 40px rgba(13,13,26,.55); }
@@ -248,7 +249,7 @@ figcaption { font-size: .78rem; color: var(--stone); padding-top: .8rem; }
 /* ── Footer ───────────────────────────────────────────── */
 .footer { padding: var(--space) var(--gutter) 2rem; border-top: 1px solid var(--line); }
 .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1.3fr; gap: 3rem; }
-.footer .brand { display: inline-block; border-radius: 3px; margin-bottom: 1.5rem; }
+.footer .brand { display: inline-block; padding: 0; margin-bottom: 1.5rem; }
 .footer p, .footer li { color: var(--stone); font-size: .9rem; }
 .footer p { max-width: 20rem; }
 .footer h4 { font-size: .68rem; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.25rem; }
@@ -312,8 +313,8 @@ body:has(.hero):has(#navbar:not(.scrolled)) .whatsapp-float { opacity: 0; visibi
 @media (max-width: 900px) {
   .navbar { grid-template-columns: 1fr auto; height: 4.5rem; gap: 1rem; }
   .navbar > nav { display: contents; }
-  .brand { justify-self: start; padding: .5rem .75rem; }
-  .brand img, .navbar.scrolled .brand img { height: 3.1rem; }
+  .brand { justify-self: start; padding: 0; }
+  .brand img, .navbar.scrolled .brand img { height: 3rem; }
   .nav-actions { display: none; }
   .hamburger { display: block; position: relative; z-index: 2; width: 2.75rem; height: 2.75rem; }
   .hamburger span { position: absolute; left: .6rem; right: .6rem; height: 1.5px; background: var(--ivory); transition: transform .3s var(--ease), top .3s var(--ease); }
