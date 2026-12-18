@@ -119,8 +119,8 @@ h2 em, h1 em { font-style: italic; color: var(--gold); }
 /* ── Hero ─────────────────────────────────────────────── */
 .hero { position: relative; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; isolation: isolate; }
 .hero-media { position: absolute; inset: 0; z-index: -2; }
-.hero-media img { width: 100%; height: 100%; object-fit: cover; object-position: 64% 48%; }
-.hero::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to bottom, rgba(13,13,26,.52) 0%, rgba(13,13,26,.16) 24%, rgba(13,13,26,0) 42%, rgba(13,13,26,.62) 68%, var(--ink) 100%); }
+.hero-media img { width: 100%; height: 100%; object-fit: cover; object-position: 56% 42%; }
+.hero::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to bottom, rgba(13,13,26,.48) 0%, rgba(13,13,26,.14) 24%, rgba(13,13,26,0) 40%, rgba(13,13,26,.58) 68%, var(--ink) 100%); }
 .hero-copy { padding: 8rem var(--gutter) 2.5rem; }
 .hero-copy p { font-size: .75rem; letter-spacing: .3em; text-transform: uppercase; font-weight: 500; color: var(--gold-light); text-shadow: 0 1px 12px rgba(13,13,26,.8); }
 .hero h1 { font-size: clamp(3.1rem, 9.5vw, 9.5rem); line-height: .98; letter-spacing: -.025em; margin: 1rem 0 1.25rem; text-shadow: 0 6px 40px rgba(13,13,26,.55); }
